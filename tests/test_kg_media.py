@@ -10,8 +10,9 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
+from scholarx.kg_ingest import CONTRACT
 from scholarx.kg_media import ingest_pdf
 from scholarx.models import Paper, PaperSource
 
@@ -19,6 +20,9 @@ from scholarx.models import Paper, PaperSource
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[object] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector, stream):  # noqa: V107
         return SimpleNamespace(connector=connector, stream=stream, accepted_checkpoint=None)

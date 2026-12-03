@@ -21,7 +21,6 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -29,9 +28,11 @@ from scion_sdk.ingest import (
     current_ingest,
 )
 
+from scholarx.kg_ingest import CONTRACT
+
 logger = logging.getLogger("scholarx.kg")
 
-_BINDING = IngestBinding(connector="scholarx-mcp", stream="scholarx")
+_BINDING = CONTRACT.bind("scholarx-mcp", "scholarx")
 
 # Paper metadata worth carrying onto the stored media asset's properties.
 _META_FIELDS = ("id", "title", "doi", "url", "source", "published_date")
