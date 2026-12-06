@@ -14,3 +14,4 @@ Read the existing specs first. Extend the spec that owns the behavior. Create a 
 
 - [`connector-content`](connector-content/spec.md): `CONN-SCHOLARX-CONNECTOR-CONTENT`, the connector serves its packaged content.
 - [`api-coverage`](api-coverage/spec.md): `CONN-SCHOLARX-API-COVERAGE`, direct MCP tools cover the currently uncovered client operations.
+- [`literature-verification`](literature-verification/spec.md): `CONN-SCHOLARX-LITERATURE-VERIFICATION`, the connector verifies cited papers against the wrapped sources and hands verified papers to the knowledge graph.
