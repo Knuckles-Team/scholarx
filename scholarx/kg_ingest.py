@@ -18,15 +18,15 @@ from __future__ import annotations
 
 import hashlib
 import logging
-from pathlib import Path
 import re
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
