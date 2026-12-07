@@ -161,6 +161,53 @@ class Paper(BaseModel):
         return self
 
 
+# ── Citation Verification Models ─────────────────────────────────────────────
+
+
+class VerificationStatus(StrEnum):
+    """A verification outcome for one citation (CONN-SCHOLARX-LITERATURE-VERIFICATION-R001)."""
+
+    VERIFIED = "verified"
+    PAYWALLED = "paywalled"
+    NOT_FOUND = "not_found"
+
+
+class CitationVerification(BaseModel):
+    """The result of verifying one citation string or DOI.
+
+    The connector never guesses: a citation no provider confirms is
+    ``not_found`` and names the providers searched. Provider errors never
+    raise; they are named under ``providers_failed``. The record carries no
+    credential material — provider keys stay in environment variables.
+    """
+
+    input: str = Field(description="The citation string or DOI exactly as given.")
+    status: VerificationStatus
+    paper: Paper | None = Field(
+        default=None,
+        description="The confirmed paper; null when not_found.",
+    )
+    doi: str | None = Field(default=None, description="The confirmed DOI; null when not_found.")
+    open_access_urls: list[str] = Field(
+        default_factory=list,
+        description="Open-access URLs found for the confirmed paper.",
+    )
+    providers_searched: list[str] = Field(
+        default_factory=list,
+        description="The enabled provider sources queried for this item.",
+    )
+    providers_failed: list[str] = Field(
+        default_factory=list,
+        description="Provider queries that errored, each named as its source.",
+    )
+    duplicate_of: str | None = Field(
+        default=None,
+        description=(
+            "The canonical confirmed paper id when this item's paper merged into another item's record; null otherwise."
+        ),
+    )
+
+
 # ── Search Models ────────────────────────────────────────────────────────────
 
 

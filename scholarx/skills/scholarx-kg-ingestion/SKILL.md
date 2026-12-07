@@ -89,6 +89,26 @@ scholarx_ingest_papers query="graph neural networks" categories="cs.LG" max_resu
 - The PDF `:MediaAsset` blob is created only after the paper is downloaded
   (`scholarx-paper-library`); metadata-only ingestion carries the abstract text.
 
+## Citation verification
+
+Verify a citation before persisting it: the verifier resolves each citation
+against the configured providers and reports `verified`, `not_found`,
+`ambiguous` or `error` per item. Only confirmed papers may be ingested.
+
+| Tool | Purpose |
+|------|---------|
+| `sx_verify_citation` | Verify one citation (or bare DOI); returns the resolved paper, DOI and open-access URLs. |
+| `sx_verify_citations` | Verify up to 50 citations in one bounded call (concurrency 5). |
+| `sx_ingest_verified_citations` | Verify a citation list and ingest only the confirmed papers; `not_found` items never ingest. |
+| `scholarx_verify_citation` | Verify one citation (client operation). |
+| `scholarx_verify_citations` | Verify a citation list (client operation). |
+| `scholarx_ingest_verified_citations` | Verify + ingest confirmed papers (client operation). |
+
+- A citation with no DOI and no resolvable title refuses closed
+  (`CITATION_REQUIRED`); a list over the cap refuses (`LIMIT_EXCEEDED`).
+- `ingested` is `null` when no engine is reachable — verification results are
+  still returned.
+
 ## Related
 - **Programmatic API:** `scholarx.kg_ingest.ingest_papers` (typed nodes) and
   `scholarx.kg_media.ingest_pdf` (PDF blobs) — the mappers this tool wraps.

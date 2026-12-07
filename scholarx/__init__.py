@@ -93,8 +93,10 @@ def _declare_connector():
         register_discovery_tools,
         register_kg_tools,
         register_operation_tools,
+        register_sdk_paper_tools,
         register_search_tools,
         register_storage_tools,
+        register_verification_tools,
     )
 
     return Connector(
@@ -112,6 +114,8 @@ def _declare_connector():
             ("storage", "STORAGETOOL", register_storage_tools),
             ("operation", "OPERATIONTOOL", register_operation_tools),
             ("kg", "KGTOOL", register_kg_tools),
+            ("verification", "VERIFICATIONTOOL", register_verification_tools),
+            ("sdk_paper", "SDKPAPERTOOL", register_sdk_paper_tools),
         ),
     )
 
