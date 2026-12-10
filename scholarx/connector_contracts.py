@@ -241,9 +241,154 @@ CONTRACTS = (
         (
             ToolStep(
                 "scholarx_ingest_papers",
-                params=("query", "sources", "categories", "max_results"),
+                params=("query", "sources", "categories", "max_results", "platform_goals"),
                 result=("fetched", "ingested"),
                 refusals=(Refusal("NO_ENGINE", "no knowledge-graph engine is reachable, ingested is null"),),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        "verify-citations",
+        (
+            ToolStep(
+                "sx_verify_citation",
+                params=("citation",),
+                result=(
+                    "input",
+                    "status",
+                    "paper",
+                    "doi",
+                    "open_access_urls",
+                    "providers_searched",
+                    "providers_failed",
+                ),
+                refusals=(Refusal("CITATION_REQUIRED", "no citation or DOI was supplied"),),
+            ),
+            ToolStep(
+                "scholarx_verify_citation",
+                params=("citation",),
+                result=(
+                    "input",
+                    "status",
+                    "paper",
+                    "doi",
+                    "open_access_urls",
+                    "providers_searched",
+                    "providers_failed",
+                ),
+                refusals=(Refusal("CITATION_REQUIRED", "no citation or DOI was supplied"),),
+            ),
+            ToolStep(
+                "sx_verify_citations",
+                params=("citations",),
+                result=("records",),
+                refusals=(Refusal("LIMIT_EXCEEDED", "the citation list exceeds the documented cap of 50 items"),),
+            ),
+            ToolStep(
+                "scholarx_verify_citations",
+                params=("citations",),
+                result=("records",),
+                refusals=(Refusal("LIMIT_EXCEEDED", "the citation list exceeds the documented cap of 50 items"),),
+            ),
+            ToolStep(
+                "sx_ingest_verified_citations",
+                params=("citations",),
+                result=("records", "ingested"),
+                refusals=(
+                    Refusal("LIMIT_EXCEEDED", "the citation list exceeds the documented cap of 50 items"),
+                    Refusal("NO_ENGINE", "no knowledge-graph engine is reachable, ingested is null"),
+                ),
+            ),
+            ToolStep(
+                "scholarx_ingest_verified_citations",
+                params=("citations",),
+                result=("records", "ingested"),
+                refusals=(
+                    Refusal("LIMIT_EXCEEDED", "the citation list exceeds the documented cap of 50 items"),
+                    Refusal("NO_ENGINE", "no knowledge-graph engine is reachable, ingested is null"),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        "serve-sdk-paper-tools",
+        (
+            ToolStep(
+                "paper_search",
+                params=("query",),
+                result=("records", "reports", "completeness"),
+            ),
+            ToolStep(
+                "paper_download",
+                params=("request",),
+                result=("receipt", "reason"),
+                refusals=(
+                    Refusal("unauthorized", "the host did not admit this request context, tenant or offer"),
+                    Refusal(
+                        "egress_denied", "the offer's origin is outside the connector's declared document allow-list"
+                    ),
+                ),
+            ),
+            ToolStep(
+                "paper_maintenance_apply",
+                params=("order",),
+                result=("receipt", "reason"),
+                refusals=(
+                    Refusal("STALE_REVISION", "the order's expected revision is not the accepted one"),
+                    Refusal("ORDER_EXPIRED", "the order's validity window has passed"),
+                    Refusal("OVER_CEILING", "the order exceeds the documented ceiling"),
+                    Refusal("AUTHORIZATION_MISSING", "the order carries no authorization"),
+                    Refusal("SINK_UNAVAILABLE", "the connector's engine sink is not reachable"),
+                ),
+            ),
+            ToolStep(
+                "paper_stream_arxiv",
+                result=("records", "next", "checkpoint"),
+                refusals=(
+                    Refusal("PROVIDER_PAGE_REFUSED", "the provider page was refused; the stream does not advance"),
+                ),
+            ),
+            ToolStep(
+                "paper_stream_pmc",
+                result=("records", "next", "checkpoint"),
+                refusals=(
+                    Refusal("PROVIDER_PAGE_REFUSED", "the provider page was refused; the stream does not advance"),
+                ),
+            ),
+            ToolStep(
+                "paper_stream_biorxiv",
+                result=("records", "next", "checkpoint"),
+                refusals=(
+                    Refusal("PROVIDER_PAGE_REFUSED", "the provider page was refused; the stream does not advance"),
+                ),
+            ),
+            ToolStep(
+                "paper_stream_medrxiv",
+                result=("records", "next", "checkpoint"),
+                refusals=(
+                    Refusal("PROVIDER_PAGE_REFUSED", "the provider page was refused; the stream does not advance"),
+                ),
+            ),
+            ToolStep(
+                "paper_stream_psyarxiv",
+                result=("records", "next", "checkpoint"),
+                refusals=(
+                    Refusal("PROVIDER_PAGE_REFUSED", "the provider page was refused; the stream does not advance"),
+                ),
+            ),
+            ToolStep(
+                "paper_stream_osf",
+                result=("records", "next", "checkpoint"),
+                refusals=(
+                    Refusal("PROVIDER_PAGE_REFUSED", "the provider page was refused; the stream does not advance"),
+                ),
+            ),
+            ToolStep(
+                "paper_stream_semantic_scholar",
+                result=("records", "next", "checkpoint"),
+                refusals=(
+                    Refusal("PROVIDER_PAGE_REFUSED", "the provider page was refused; the stream does not advance"),
+                ),
             ),
         ),
     ),
@@ -335,6 +480,36 @@ LINKS = (
         tools=("scholarx_ingest_papers",),
         prompts=("scholarx-operator", "scholarx-librarian"),
         skills=("scholarx-kg-ingestion",),
+    ),
+    SurfaceLink(
+        "verify-citations",
+        tools=(
+            "sx_verify_citation",
+            "sx_verify_citations",
+            "sx_ingest_verified_citations",
+            "scholarx_verify_citation",
+            "scholarx_verify_citations",
+            "scholarx_ingest_verified_citations",
+        ),
+        prompts=("scholarx-operator", "scholarx-librarian"),
+        skills=("scholarx-kg-ingestion",),
+    ),
+    SurfaceLink(
+        "serve-sdk-paper-tools",
+        tools=(
+            "paper_search",
+            "paper_download",
+            "paper_maintenance_apply",
+            "paper_stream_arxiv",
+            "paper_stream_pmc",
+            "paper_stream_biorxiv",
+            "paper_stream_medrxiv",
+            "paper_stream_psyarxiv",
+            "paper_stream_osf",
+            "paper_stream_semantic_scholar",
+        ),
+        prompts=("scholarx-operator", "scholarx-librarian"),
+        skills=("scholarx-paper-search",),
     ),
     SurfaceLink(
         "scholarx-operations",

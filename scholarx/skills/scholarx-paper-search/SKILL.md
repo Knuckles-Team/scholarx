@@ -98,6 +98,32 @@ Recent cs.AI / cs.MA preprints from the last 2 days:
 sx_search_recent categories="cs.AI,cs.MA" days=2
 ```
 
+## Governed SDK paper surface
+
+The server also serves the SDK's governed paper tools — one provider stream
+per supported provider, a bounded search, a governed document transfer, and a
+destructive maintenance order tool. The connector owns the provider bindings,
+the cursors and the document offers; the SDK owns the served surface.
+
+| Tool | Purpose |
+|------|---------|
+| `paper_search` | Bounded multi-provider search with per-provider completeness reports. |
+| `paper_stream_arxiv` | One page of the arXiv provider's delta feed. |
+| `paper_stream_pmc` | One page of the PMC provider's delta feed. |
+| `paper_stream_biorxiv` | One page of the bioRxiv provider's delta feed. |
+| `paper_stream_medrxiv` | One page of the medRxiv provider's delta feed. |
+| `paper_stream_psyarxiv` | One page of the PsyArXiv provider's delta feed. |
+| `paper_stream_osf` | One page of the OSF provider's delta feed. |
+| `paper_stream_semantic_scholar` | One page of the Semantic Scholar provider's delta feed. |
+| `paper_download` | Governed document transfer: host admission, pinned egress, one attempt. |
+| `paper_maintenance_apply` | Apply one admitted maintenance order (withdrawals) as a reasoned batch. Destructive. |
+
+- `paper_download` refuses closed (`unauthorized` / `egress_denied`) when the
+  offer's origin is outside the connector's declared document allow-list.
+- `paper_maintenance_apply` refuses closed on a stale revision, an expired
+  order, an over-ceiling order, a missing authorization, or an unreachable
+  engine sink — and never performs a partial withdrawal.
+
 ## Gotchas
 - arXiv is polite-rate-limited (~1 req / 3 s); large fan-outs take a few seconds.
 - `get` needs **both** a single `sources` value and `paper_id`.

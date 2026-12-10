@@ -590,6 +590,10 @@ def register_kg_tools(mcp):
         ),
         categories: str = Field(default="", description="Comma-separated category filters (e.g., cs.AI,cs.MA)"),
         max_results: int = Field(default=20, description="Maximum papers to fetch and ingest", ge=1, le=100),
+        platform_goals: str = Field(
+            default="",
+            description="Platform goals for the paper admission pass (the engine's platform.goals parameter)",
+        ),
         ctx: Context | None = Field(description="MCP context for progress reporting", default=None),
     ) -> dict:
         """Fetch papers and natively ingest them into medulla as typed :Paper nodes.
@@ -610,7 +614,78 @@ def register_kg_tools(mcp):
         if ctx:
             await ctx.report_progress(10, 100)
         result = await client.search(sq)
-        ingested = await ingest_papers(result.papers)
+        ingested = await ingest_papers(result.papers, platform_goals=platform_goals)
         if ctx:
             await ctx.report_progress(100, 100)
         return {"fetched": len(result.papers), "ingested": ingested}
+
+
+def register_verification_tools(mcp):
+    """Register the citation-verification tools (CONN-SCHOLARX-LITERATURE-VERIFICATION-R001/.2/.3)."""
+
+    @mcp.tool(tags={"verification"}, annotations={"readOnlyHint": True})
+    async def sx_verify_citation(citation: str = Field(description="Citation string or DOI to verify")) -> dict:
+        """Resolve one citation or DOI: returns one CitationVerification record.
+
+        A confirmed paper with an open-access URL is ``verified``; a confirmed
+        paper without one is ``paywalled``; a citation no provider confirms is
+        ``not_found`` naming the providers searched. The connector never guesses.
+        """
+        from scholarx.api_client import VerificationRefusal
+
+        try:
+            record = await _get_client().verify_citation(citation)
+        except VerificationRefusal as refusal:
+            return {"error": refusal.code}
+        return record.model_dump(mode="json")
+
+    @mcp.tool(tags={"verification"}, annotations={"readOnlyHint": True})
+    async def sx_verify_citations(
+        citations: str = Field(description="Newline-separated citation list (one citation per line)"),
+    ) -> dict:
+        """Verify a citation list in one call: one record per input, in input order.
+
+        A list over the cap of 50 items refuses with ``LIMIT_EXCEEDED`` and
+        causes no provider call. A duplicate item carries ``duplicate_of``
+        naming the canonical confirmed paper id.
+        """
+        from scholarx.api_client import VerificationRefusal
+
+        lines = [line for line in (citations or "").splitlines() if line.strip()]
+        try:
+            records = await _get_client().verify_citations(lines)
+        except VerificationRefusal as refusal:
+            return {"error": refusal.code}
+        return {"records": [r.model_dump(mode="json") for r in records]}
+
+    @mcp.tool(tags={"verification"})
+    async def sx_ingest_verified_citations(
+        citations: str = Field(description="Newline-separated citation list (one citation per line)"),
+    ) -> dict:
+        """Verify a citation list and ingest only the confirmed papers.
+
+        Returns the per-item records plus an ``ingested`` receipt. A
+        ``not_found`` item never ingests; ``ingested`` is ``null`` when no
+        engine is reachable — ingestion is best-effort and never fatal.
+        """
+        from scholarx.api_client import VerificationRefusal
+
+        lines = [line for line in (citations or "").splitlines() if line.strip()]
+        try:
+            return await _get_client().ingest_verified_citations(lines)
+        except VerificationRefusal as refusal:
+            return {"error": refusal.code}
+
+
+def register_sdk_paper_tools(mcp):
+    """Register the SDK paper tools and provider streams.
+
+    CONN-SCHOLARX-CONNECTOR-CONTENT-R003 (search, download, one provider
+    stream per supported provider) and CONN-SCHOLARX-API-COVERAGE-R002 (the
+    destructive ``paper_maintenance_apply`` order tool bound to the
+    connector's own ingest sink). The connector owns the provider bindings,
+    cursors and document offers; the SDK owns the served surface.
+    """
+    from scholarx.sdk_paper_tools import register
+
+    register(mcp)
