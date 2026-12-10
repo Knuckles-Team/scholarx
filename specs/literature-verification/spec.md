@@ -13,6 +13,7 @@ confirms is `not_found`; the connector never guesses a match.
 ## Delivery mapping
 
 Component: scholarx connector
+Part: conn.knowledge.scholarx — scholarx
 
 Code: ../../scholarx/__init__.py
 

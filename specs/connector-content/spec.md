@@ -9,6 +9,7 @@ The `scholarx-mcp` server serves its packaged skills, prompts and ontology to an
 ## Delivery mapping
 
 Component: scholarx connector
+Part: conn.knowledge.scholarx — scholarx
 
 Code: ../../scholarx/__init__.py
 

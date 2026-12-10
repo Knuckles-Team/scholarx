@@ -13,6 +13,7 @@ gate threshold and does not claim that every client method is exposed.
 ## Delivery mapping
 
 Component: scholarx connector
+Part: conn.knowledge.scholarx — scholarx
 
 Code: ../../scholarx/__init__.py
 
