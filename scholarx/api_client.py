@@ -14,6 +14,8 @@ import logging
 import re
 from datetime import UTC, datetime
 
+from scion_sdk.exceptions import RefusalError
+
 from .deduplication import (
     _first_author_last_name,
     _get_doi,
@@ -320,15 +322,15 @@ class ScholarXClient:
         """Papers that cite ``paper_id`` according to ``source``.
 
         Raises:
-            ValueError: the source is not configured or has no citation graph.
+            RefusalError: INVALID_SOURCE — the source is not configured or has no citation graph.
         """
         provider = self._providers.get(source)
         if not provider:
-            raise ValueError(f"Source not configured: {source.value}")
+            raise RefusalError("INVALID_SOURCE", f"Source not configured: {source.value}")
         try:
             return await provider.get_citations(paper_id, limit)
         except NotImplementedError as exc:
-            raise ValueError(str(exc)) from exc
+            raise RefusalError("INVALID_SOURCE", str(exc)) from exc
 
     async def get_recent_papers(
         self,
