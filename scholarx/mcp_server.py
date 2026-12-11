@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from fastmcp import Context
 from pydantic import Field
 from scion_sdk.config import load_config
+from scion_sdk.exceptions import RefusalError
 from scion_sdk.mcp.concurrency import run_blocking
 
 load_config()
@@ -86,7 +87,7 @@ async def _handle_sx_search_citations(client, sources: str, paper_id: str, max_r
     source = PaperSource(sources.split(",")[0].strip() or PaperSource.SEMANTIC_SCHOLAR.value)
     try:
         papers = await client.get_citing_papers(source, paper_id, max_results)
-    except ValueError as exc:
+    except RefusalError as exc:
         return {"error": str(exc)}
     return {
         "papers": [p.model_dump(exclude={"normalized_title", "normalized_authors"}) for p in papers],
