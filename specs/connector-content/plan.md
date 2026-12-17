@@ -62,6 +62,11 @@ None. The constitution check passed.
 - `CONN-SCHOLARX-CONNECTOR-CONTENT-R001`: `scholarx` in `pyproject.toml` runs `scholarx.cli:cli`, which builds the server from the `scion_sdk.connector` entry point `scholarx:connector` (`scholarx/__init__.py:86`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-SCHOLARX-CONNECTOR-CONTENT-R003`: process start runs `scholarx/mcp_server.py`, which calls `register_paper_search_tool`, `register_paper_download_tool` and `register_paper_provider_stream` with one `ProviderBinding` per provider.
 - `CONN-SCHOLARX-CONNECTOR-CONTENT-R004`: the ontology loader reads `scholarx/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+- `CONN-SCHOLARX-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `scholarx/prompts/scholarx-operator.json` served by the SDK from the package.
+- `CONN-SCHOLARX-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `scholarx/prompts/scholarx-research-scout.json` served by the SDK from the package.
+- `CONN-SCHOLARX-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `scholarx/prompts/scholarx-librarian.json` served by the SDK from the package.
+- `CONN-SCHOLARX-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `scholarx/prompts/biomimicry_innovation_scan.json` served by the SDK from the package.
+- `CONN-SCHOLARX-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `scholarx/prompts/scion_sdk_enhancement_scan.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

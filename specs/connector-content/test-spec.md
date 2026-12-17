@@ -8,6 +8,11 @@ Governing spec: [spec.md](spec.md).
 | T-002 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py::test_default_content_surfaces` | `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. |
 | T-003 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R003` | `tests/test_paper_tools_served.py::test_registered_tools_search_and_stream` (planned) | Test: `tests/test_paper_tools_served.py::test_registered_tools_search_and_stream` (L3) calls the three tools through `tools/call` against controlled provider servers. |
 | T-004 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R004` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
+| T-005 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `scholarx-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `scholarx-research-scout` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `scholarx-librarian` has exactly one row and the row names only tools the prompt holds. |
+| T-008 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `biomimicry_innovation_scan` has exactly one row and the row names only tools the prompt holds. |
+| T-009 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `scion_sdk_enhancement_scan` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 
