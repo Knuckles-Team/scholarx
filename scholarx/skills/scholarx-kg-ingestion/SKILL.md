@@ -92,8 +92,9 @@ scholarx_ingest_papers query="graph neural networks" categories="cs.LG" max_resu
 ## Citation verification
 
 Verify a citation before persisting it: the verifier resolves each citation
-against the configured providers and reports `verified`, `not_found`,
-`ambiguous` or `error` per item. Only confirmed papers may be ingested.
+against the configured providers and reports `verified`, `paywalled` or
+`not_found` per item (a failed provider is named under `providers_failed`,
+never a status). Only confirmed papers may be ingested.
 
 | Tool | Purpose |
 |------|---------|

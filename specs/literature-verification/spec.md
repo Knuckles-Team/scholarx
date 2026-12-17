@@ -56,12 +56,14 @@ The fleet operator and the engine rely on this behaviour of `scholarx`: `sx_inge
 - **FR-001**: Citation verification resolves one citation or DOI. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R001`.
 - **FR-002**: Batch verification verifies a citation list in one call. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R002`.
 - **FR-003**: Verified papers hand off to the knowledge graph. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R003`.
+- **FR-004**: A citation auditor agent checks a reference list with the verification tools and stores only on approval. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R004`.
 
 ## Success Criteria
 
 - **SC-001**: A confirmed citation returns `verified` with DOI and open-access URLs, or `paywalled` without an open-access URL; an unconfirmed citation returns `not_found` naming the providers searched. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R001`.
 - **SC-002**: One call verifies up to 50 citations, returns one record per item in input order, and links duplicate citations to one canonical record. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R002`.
 - **SC-003**: Only confirmed papers ingest into the knowledge graph, each carrying its verification provenance; `ingested` is `null` without a reachable engine. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R003`.
+- **SC-004**: A citation auditor agent checks a reference list with the verification tools and stores only on approval. Rows: `CONN-SCHOLARX-LITERATURE-VERIFICATION-R004`.
 
 ## Assumptions
 
@@ -81,3 +83,4 @@ Searched `specs/` of `scholarx` with `git grep -n` for citation, verification, r
 | FR-001 | `CONN-SCHOLARX-LITERATURE-VERIFICATION-R001` | plan.md Production caller chain | T-001 | tests/test_citation_verification.py::test_verify_citation_returns_verified_paywalled_and_not_found |
 | FR-002 | `CONN-SCHOLARX-LITERATURE-VERIFICATION-R002` | plan.md Production caller chain | T-002 | tests/test_citation_verification.py::test_batch_verify_links_duplicates_to_one_record |
 | FR-003 | `CONN-SCHOLARX-LITERATURE-VERIFICATION-R003` | plan.md Production caller chain | T-003 | tests/test_citation_verification.py::test_handoff_ingests_only_verified_papers_with_provenance |
+| FR-004 | `CONN-SCHOLARX-LITERATURE-VERIFICATION-R004` | plan.md Production caller chain | T-004 | tests/test_citation_auditor_prompt.py::test_the_auditor_is_served_and_the_surface_has_no_gap |

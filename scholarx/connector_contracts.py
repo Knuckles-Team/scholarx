@@ -491,7 +491,7 @@ LINKS = (
             "scholarx_verify_citations",
             "scholarx_ingest_verified_citations",
         ),
-        prompts=("scholarx-operator", "scholarx-librarian"),
+        prompts=("scholarx-operator", "scholarx-librarian", "scholarx-citation-auditor"),
         skills=("scholarx-kg-ingestion",),
     ),
     SurfaceLink(
@@ -548,6 +548,7 @@ ROLES = (
             "explore-sources-and-categories",
         ),
     ),
+    BusinessRole("citation-auditor", tasks=("verify-citations", "read-a-paper")),
     BusinessRole("enhancement-analyst", tasks=("search-papers", "track-recent-papers")),
     BusinessRole("biomimicry-analyst", tasks=("search-papers",)),
     BusinessRole(

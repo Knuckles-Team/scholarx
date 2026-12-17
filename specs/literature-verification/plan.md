@@ -75,6 +75,7 @@ None. The constitution check passed.
 - `CONN-SCHOLARX-LITERATURE-VERIFICATION-R001`: the `scholarx-mcp` serve entry point (`pyproject.toml`) builds the Connector declared in `scholarx/__init__.py:100`; its tool registry (scholarx/__init__.py:109) runs `register_verification_tools` (planned) in `scholarx/mcp_server.py`; `sx_verify_citation` calls `ScholarXClient.verify_citation` (planned) in `scholarx/api_client.py`, which calls provider `search` and `get_paper` and `deduplicate_papers`.
 - `CONN-SCHOLARX-LITERATURE-VERIFICATION-R002`: the same registry runs `register_verification_tools` (planned); `sx_verify_citations` calls `ScholarXClient.verify_citations` (planned) in `scholarx/api_client.py`, which calls `verify_citation` per item and `deduplicate_papers` (scholarx/deduplication.py:133) once at the end.
 - `CONN-SCHOLARX-LITERATURE-VERIFICATION-R003`: the same registry runs `register_verification_tools` (planned); `sx_ingest_verified_citations` calls `ScholarXClient.ingest_verified_citations` (planned) in `scholarx/api_client.py`, which calls `verify_citations` and then `kg_ingest.ingest_papers` (scholarx/kg_ingest.py:233), which calls `ingest_entities` (scholarx/kg_ingest.py:77) and the SDK ingest facade.
+- `CONN-SCHOLARX-LITERATURE-VERIFICATION-R004`: MCP `prompts/list` reaches `scholarx/prompts/scholarx-citation-auditor.json`, which `scholarx/connector_contracts.py` binds to the `verify-citations` and `read-a-paper` contracts through the `citation-auditor` role and the `verify-citations` link.
 
 ## Cross-repo seams
 
