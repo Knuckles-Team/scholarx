@@ -38,17 +38,10 @@ key is required for the default sources; optional keys raise rate limits.
 | `sx_search_get` | Retrieve one paper by source and id. |
 | `sx_search_author` | Search papers by author name. |
 | `sx_search_citations` | List papers that cite a given paper. |
-| `scholarx_get_citing_papers` | List papers that cite a given paper (client operation). |
 | `sx_search_recent` | Papers published in recent days for categories. |
 | `sx_info_sources` | Status of every configured source. |
 | `sx_info_categories` | Categories each source offers. |
 | `sx_enabled_sources` | Sources enabled on this server. |
-| `scholarx_search` | Search with a full search-query object. |
-| `scholarx_get_paper` | Retrieve a paper from one source. |
-| `scholarx_get_recent_papers` | Recent papers for categories. |
-| `scholarx_get_source_status` | Status of all configured sources. |
-| `scholarx_list_categories` | Categories per source. |
-| `scholarx_enabled_sources` | Enabled sources. |
 
 ### Key parameters
 - `query` - free-text search string (for `sx_search_search`).

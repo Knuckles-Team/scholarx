@@ -11,7 +11,7 @@ PDF is downloaded — to a `:AssetOccurrence` PDF blob via `:hasFullText`. All w
 best-effort and no-op cleanly when no engine is reachable.
 
 ## When to use
-- Persist a search's worth of papers into the KG as typed `:Paper` nodes (`scholarx_ingest_papers`).
+- Persist a search's worth of papers into the KG as typed `:Paper` nodes (`sx_ingest_papers`).
 - Build a durable, queryable research corpus for later graph/semantic queries.
 - Ensure authors/sources/categories are materialized as linked graph nodes.
 
@@ -32,7 +32,7 @@ fast client); with no engine present every ingestion path silently no-ops.
 ## Tools
 | Tool | Purpose |
 |------|---------|
-| `scholarx_ingest_papers` | Search + push results as typed `:Paper` nodes into the KG |
+| `sx_ingest_papers` | Search + push results as typed `:Paper` nodes into the KG |
 
 Search (`sx_search_search`) and download (`sx_storage_download`) **also** ingest
 best-effort automatically — this tool is the explicit, parameterized entry point.
@@ -51,11 +51,11 @@ best-effort automatically — this tool is the explicit, parameterized entry poi
 ## Recipes
 Ingest recent multi-agent papers into the KG:
 ```
-scholarx_ingest_papers query="multi-agent systems" sources="arxiv,semantic_scholar" max_results=30
+sx_ingest_papers query="multi-agent systems" sources="arxiv,semantic_scholar" max_results=30
 ```
 Ingest a category slice for corpus building:
 ```
-scholarx_ingest_papers query="graph neural networks" categories="cs.LG" max_results=50
+sx_ingest_papers query="graph neural networks" categories="cs.LG" max_results=50
 ```
 
 ## Gotchas

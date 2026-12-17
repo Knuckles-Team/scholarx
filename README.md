@@ -79,28 +79,7 @@ The table below is auto-generated from the MCP server — do not edit by hand.
 | `sx_download_papers` | `OPERATIONTOOL` | Download many papers in parallel. |
 | `sx_download_urls` | `OPERATIONTOOL` | Download arXiv PDFs directly by id or URL in parallel. |
 
-#### Per-client-method tools
-
-<details>
-<summary>11 per-operation tools — one per public API method (click to expand)</summary>
-
-| MCP Tool | Toggle Env Var | Description |
-|----------|----------------|-------------|
-| `scholarx_download_paper` | `SCHOLAR_X_CLIENTTOOL` | Download a paper's full PDF synchronously. |
-| `scholarx_download_papers` | `SCHOLAR_X_CLIENTTOOL` | Download many papers in parallel with bounded concurrency. |
-| `scholarx_download_urls` | `SCHOLAR_X_CLIENTTOOL` | Download arXiv PDFs directly by id/URL with bounded concurrency. |
-| `scholarx_get_download_status` | `SCHOLAR_X_CLIENTTOOL` | Get the status of a queued download job. |
-| `scholarx_get_paper` | `SCHOLAR_X_CLIENTTOOL` | Retrieve a single paper from a specific source. |
-| `scholarx_get_queue_status` | `SCHOLAR_X_CLIENTTOOL` | Get the status of all queued downloads. |
-| `scholarx_get_recent_papers` | `SCHOLAR_X_CLIENTTOOL` | Retrieve recently published papers. |
-| `scholarx_get_source_status` | `SCHOLAR_X_CLIENTTOOL` | Get the status of all configured sources. |
-| `scholarx_list_categories` | `SCHOLAR_X_CLIENTTOOL` | List available categories for each source. |
-| `scholarx_queue_download` | `SCHOLAR_X_CLIENTTOOL` | Queue a paper for background downloading. |
-| `scholarx_search` | `SCHOLAR_X_CLIENTTOOL` | Search across all configured sources with deduplication. |
-
-</details>
-
-_15 typed tool(s) · 12 client-method tool(s) · 1 ingestion tool. Auto-generated - do not edit._
+_15 typed tool(s) · 1 ingestion tool. Auto-generated - do not edit._
 <!-- MCP-TOOLS-TABLE:END -->
 
 Detailed tool schemas, parameter shapes, and validation constraints are preserved in [docs/usage.md](docs/usage.md).

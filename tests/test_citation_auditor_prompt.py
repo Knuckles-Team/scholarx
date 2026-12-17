@@ -18,9 +18,6 @@ VERIFY_TOOLS = {
     "sx_verify_citation",
     "sx_verify_citations",
     "sx_ingest_verified_citations",
-    "scholarx_verify_citation",
-    "scholarx_verify_citations",
-    "scholarx_ingest_verified_citations",
 }
 
 

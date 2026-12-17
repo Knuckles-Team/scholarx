@@ -15,17 +15,11 @@
       "sx_storage_download_url",
       "sx_download_papers",
       "sx_download_urls",
-      "scholarx_download_paper",
-      "scholarx_download_papers",
-      "scholarx_download_urls",
       "sx_storage_bulk_download",
-      "scholarx_queue_download",
       "sx_storage_status",
-      "scholarx_get_download_status",
       "sx_storage_queue",
-      "scholarx_get_queue_status",
       "sx_storage_stored",
-      "scholarx_ingest_papers"
+      "sx_ingest_papers"
     ],
     "skills": [
       "scholarx-paper-library",

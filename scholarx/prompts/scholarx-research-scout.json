@@ -13,19 +13,12 @@
     "tools": [
       "sx_enabled_sources",
       "sx_search_search",
-      "scholarx_search",
       "sx_search_get",
-      "scholarx_get_paper",
       "sx_search_author",
       "sx_search_citations",
-      "scholarx_get_citing_papers",
       "sx_search_recent",
-      "scholarx_get_recent_papers",
       "sx_info_sources",
-      "sx_info_categories",
-      "scholarx_get_source_status",
-      "scholarx_list_categories",
-      "scholarx_enabled_sources"
+      "sx_info_categories"
     ],
     "skills": [
       "scholarx-paper-search"

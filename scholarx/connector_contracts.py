@@ -23,12 +23,6 @@ CONTRACTS = (
                 result=("papers", "total_count", "sources_queried", "deduplicated_count"),
                 refusals=(Refusal("SOURCE_UNAVAILABLE", "the paper source is disabled or does not answer"),),
             ),
-            ToolStep(
-                "scholarx_search",
-                params=("query",),
-                result=("papers", "total_count"),
-                refusals=(Refusal("SOURCE_UNAVAILABLE", "the paper source is disabled or does not answer"),),
-            ),
         ),
     ),
     ToolUseContract(
@@ -38,15 +32,6 @@ CONTRACTS = (
                 "sx_search_get",
                 params=("sources", "paper_id"),
                 result=("id", "title", "authors", "abstract", "pdf_url"),
-                refusals=(
-                    Refusal("PAPER_NOT_FOUND", "no paper has the id in that source"),
-                    Refusal("INVALID_SOURCE", "the source is not one of the enabled paper sources"),
-                ),
-            ),
-            ToolStep(
-                "scholarx_get_paper",
-                params=("source", "paper_id"),
-                result=("id", "title", "authors", "abstract"),
                 refusals=(
                     Refusal("PAPER_NOT_FOUND", "no paper has the id in that source"),
                     Refusal("INVALID_SOURCE", "the source is not one of the enabled paper sources"),
@@ -65,12 +50,6 @@ CONTRACTS = (
                     Refusal("PAPER_ID_REQUIRED", "no paper id was supplied"),
                     Refusal("CITATIONS_UNSUPPORTED", "the source has no citation graph"),
                 ),
-            ),
-            ToolStep(
-                "scholarx_get_citing_papers",
-                params=("source", "paper_id", "limit"),
-                result=("id", "title", "authors"),
-                refusals=(Refusal("INVALID_SOURCE", "the source is not configured or has no citation graph"),),
             ),
         ),
     ),
@@ -94,12 +73,6 @@ CONTRACTS = (
                 result=("papers", "total_count", "sources_queried"),
                 refusals=(Refusal("SOURCE_UNAVAILABLE", "the paper source is disabled or does not answer"),),
             ),
-            ToolStep(
-                "scholarx_get_recent_papers",
-                params=("categories", "days", "sources"),
-                result=("papers", "total_count"),
-                refusals=(Refusal("SOURCE_UNAVAILABLE", "the paper source is disabled or does not answer"),),
-            ),
         ),
     ),
     ToolUseContract(
@@ -114,20 +87,6 @@ CONTRACTS = (
                 params=("source",),
                 result=("categories",),
                 refusals=(Refusal("INVALID_SOURCE", "the source is not one of the enabled paper sources"),),
-            ),
-            ToolStep(
-                "scholarx_get_source_status",
-                result=("source", "enabled", "status"),
-            ),
-            ToolStep(
-                "scholarx_list_categories",
-                params=("source",),
-                result=("categories",),
-                refusals=(Refusal("INVALID_SOURCE", "the source is not one of the enabled paper sources"),),
-            ),
-            ToolStep(
-                "scholarx_enabled_sources",
-                result=("sources",),
             ),
         ),
     ),
@@ -168,24 +127,6 @@ CONTRACTS = (
                 result=("results",),
                 refusals=(Refusal("LIMIT_EXCEEDED", "the id list or input exceeds the documented bound"),),
             ),
-            ToolStep(
-                "scholarx_download_paper",
-                params=("paper",),
-                result=("local_path",),
-                refusals=(Refusal("SOURCE_UNAVAILABLE", "the paper source is disabled or does not answer"),),
-            ),
-            ToolStep(
-                "scholarx_download_papers",
-                params=("papers", "concurrency"),
-                result=("results",),
-                refusals=(Refusal("SOURCE_UNAVAILABLE", "the paper source is disabled or does not answer"),),
-            ),
-            ToolStep(
-                "scholarx_download_urls",
-                params=("raw_ids", "concurrency"),
-                result=("results",),
-                refusals=(Refusal("LIMIT_EXCEEDED", "the id list or input exceeds the documented bound"),),
-            ),
         ),
     ),
     ToolUseContract(
@@ -201,28 +142,13 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
-                "scholarx_queue_download",
-                params=("paper",),
-                result=("job_id",),
-            ),
-            ToolStep(
                 "sx_storage_status",
                 params=("job_id",),
                 result=("status",),
                 refusals=(Refusal("JOB_NOT_FOUND", "no queued job has the id"),),
             ),
             ToolStep(
-                "scholarx_get_download_status",
-                params=("job_id",),
-                result=("status",),
-                refusals=(Refusal("JOB_NOT_FOUND", "no queued job has the id"),),
-            ),
-            ToolStep(
                 "sx_storage_queue",
-                result=("downloads",),
-            ),
-            ToolStep(
-                "scholarx_get_queue_status",
                 result=("downloads",),
             ),
         ),
@@ -240,7 +166,7 @@ CONTRACTS = (
         "ingest-papers-to-graph",
         (
             ToolStep(
-                "scholarx_ingest_papers",
+                "sx_ingest_papers",
                 params=("query", "sources", "categories", "max_results", "platform_goals"),
                 result=("fetched", "ingested"),
                 refusals=(Refusal("NO_ENGINE", "no knowledge-graph engine is reachable, ingested is null"),),
@@ -265,42 +191,13 @@ CONTRACTS = (
                 refusals=(Refusal("CITATION_REQUIRED", "no citation or DOI was supplied"),),
             ),
             ToolStep(
-                "scholarx_verify_citation",
-                params=("citation",),
-                result=(
-                    "input",
-                    "status",
-                    "paper",
-                    "doi",
-                    "open_access_urls",
-                    "providers_searched",
-                    "providers_failed",
-                ),
-                refusals=(Refusal("CITATION_REQUIRED", "no citation or DOI was supplied"),),
-            ),
-            ToolStep(
                 "sx_verify_citations",
                 params=("citations",),
                 result=("records",),
                 refusals=(Refusal("LIMIT_EXCEEDED", "the citation list exceeds the documented cap of 50 items"),),
             ),
             ToolStep(
-                "scholarx_verify_citations",
-                params=("citations",),
-                result=("records",),
-                refusals=(Refusal("LIMIT_EXCEEDED", "the citation list exceeds the documented cap of 50 items"),),
-            ),
-            ToolStep(
                 "sx_ingest_verified_citations",
-                params=("citations",),
-                result=("records", "ingested"),
-                refusals=(
-                    Refusal("LIMIT_EXCEEDED", "the citation list exceeds the documented cap of 50 items"),
-                    Refusal("NO_ENGINE", "no knowledge-graph engine is reachable, ingested is null"),
-                ),
-            ),
-            ToolStep(
-                "scholarx_ingest_verified_citations",
                 params=("citations",),
                 result=("records", "ingested"),
                 refusals=(
@@ -397,7 +294,7 @@ CONTRACTS = (
 LINKS = (
     SurfaceLink(
         "search-papers",
-        tools=("sx_enabled_sources", "sx_search_search", "scholarx_search"),
+        tools=("sx_enabled_sources", "sx_search_search"),
         prompts=(
             "scholarx-operator",
             "scholarx-research-scout",
@@ -408,13 +305,13 @@ LINKS = (
     ),
     SurfaceLink(
         "read-a-paper",
-        tools=("sx_search_get", "scholarx_get_paper"),
+        tools=("sx_search_get"),
         prompts=("scholarx-operator", "scholarx-research-scout"),
         skills=("scholarx-paper-search",),
     ),
     SurfaceLink(
         "find-citing-papers",
-        tools=("sx_search_citations", "scholarx_get_citing_papers"),
+        tools=("sx_search_citations"),
         prompts=("scholarx-operator", "scholarx-research-scout"),
         skills=("scholarx-paper-search",),
     ),
@@ -426,7 +323,7 @@ LINKS = (
     ),
     SurfaceLink(
         "track-recent-papers",
-        tools=("sx_search_recent", "scholarx_get_recent_papers"),
+        tools=("sx_search_recent"),
         prompts=("scholarx-operator", "scholarx-research-scout", "scion_sdk_enhancement_scan"),
         skills=("scholarx-paper-search",),
     ),
@@ -435,9 +332,6 @@ LINKS = (
         tools=(
             "sx_info_sources",
             "sx_info_categories",
-            "scholarx_get_source_status",
-            "scholarx_list_categories",
-            "scholarx_enabled_sources",
         ),
         prompts=("scholarx-operator", "scholarx-research-scout"),
         skills=("scholarx-paper-search",),
@@ -449,9 +343,6 @@ LINKS = (
             "sx_storage_download_url",
             "sx_download_papers",
             "sx_download_urls",
-            "scholarx_download_paper",
-            "scholarx_download_papers",
-            "scholarx_download_urls",
         ),
         prompts=("scholarx-operator", "scholarx-librarian"),
         skills=("scholarx-paper-library",),
@@ -460,11 +351,8 @@ LINKS = (
         "queue-background-downloads",
         tools=(
             "sx_storage_bulk_download",
-            "scholarx_queue_download",
             "sx_storage_status",
-            "scholarx_get_download_status",
             "sx_storage_queue",
-            "scholarx_get_queue_status",
         ),
         prompts=("scholarx-operator", "scholarx-librarian"),
         skills=("scholarx-paper-library",),
@@ -477,7 +365,7 @@ LINKS = (
     ),
     SurfaceLink(
         "ingest-papers-to-graph",
-        tools=("scholarx_ingest_papers",),
+        tools=("sx_ingest_papers",),
         prompts=("scholarx-operator", "scholarx-librarian"),
         skills=("scholarx-kg-ingestion",),
     ),
@@ -487,9 +375,6 @@ LINKS = (
             "sx_verify_citation",
             "sx_verify_citations",
             "sx_ingest_verified_citations",
-            "scholarx_verify_citation",
-            "scholarx_verify_citations",
-            "scholarx_ingest_verified_citations",
         ),
         prompts=("scholarx-operator", "scholarx-librarian", "scholarx-citation-auditor"),
         skills=("scholarx-kg-ingestion",),
@@ -513,7 +398,7 @@ LINKS = (
     ),
     SurfaceLink(
         "scholarx-operations",
-        tools=("sx_search_search", "sx_storage_download", "scholarx_search"),
+        tools=("sx_search_search", "sx_storage_download"),
         skills=("scholarx-operations",),
     ),
 )
@@ -556,3 +441,37 @@ ROLES = (
         tasks=("download-papers", "queue-background-downloads", "review-stored-papers", "ingest-papers-to-graph"),
     ),
 )
+
+# The effect of each hand-written tool the SDK cannot infer from an HTTP verb.
+EFFECTS = {
+    "sx_search_search": "read",
+    "sx_search_get": "read",
+    "sx_search_citations": "read",
+    "sx_search_author": "read",
+    "sx_search_recent": "read",
+    "sx_info_sources": "read",
+    "sx_info_categories": "read",
+    "sx_enabled_sources": "read",
+    "sx_storage_stored": "read",
+    "sx_storage_status": "read",
+    "sx_storage_queue": "read",
+    "sx_storage_download": "write",
+    "sx_storage_download_url": "write",
+    "sx_storage_bulk_download": "write",
+    "sx_download_papers": "write",
+    "sx_download_urls": "write",
+    "sx_verify_citation": "read",
+    "sx_verify_citations": "read",
+    "sx_ingest_verified_citations": "write",
+    "sx_ingest_papers": "write",
+    "paper_search": "read",
+    "paper_download": "write",
+    "paper_stream_arxiv": "read",
+    "paper_stream_pmc": "read",
+    "paper_stream_biorxiv": "read",
+    "paper_stream_medrxiv": "read",
+    "paper_stream_psyarxiv": "read",
+    "paper_stream_osf": "read",
+    "paper_stream_semantic_scholar": "read",
+    "paper_maintenance_apply": "destructive",
+}

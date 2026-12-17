@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T009 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R009 Biomimicry analyst agent: map biology papers to platform concepts.
 - [ ] T010 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R010 Enhancement analyst agent: turn recent computer-science papers into ranked proposals.
 - [ ] T011 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
+- [ ] T012 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R012 Serve one generation of the research tools, as sx_*.

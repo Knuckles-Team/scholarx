@@ -639,4 +639,4 @@ def test_declared_connector_builds_server():
             return {t.name for t in await client.list_tools()}
 
     names = asyncio.run(_names())
-    assert {"scholarx_search", "sx_search_get", "sx_storage_stored", "sx_info_sources"} <= names
+    assert {"sx_search_search", "sx_search_get", "sx_storage_stored", "sx_info_sources"} <= names

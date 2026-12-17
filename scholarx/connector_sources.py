@@ -12,7 +12,7 @@ CONNECTOR = "scholarx-mcp"
 
 SOURCES = (
     source_meta(
-        tool="scholarx_search",
+        tool="sx_search_search",
         source_id="scholarx-papers",
         record_type="research_paper",
         id_field="id",

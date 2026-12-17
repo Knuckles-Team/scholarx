@@ -20,7 +20,7 @@ PDF is downloaded — to a `:MediaAsset` PDF blob via `:hasFullText`. All writes
 best-effort and no-op cleanly when no engine is reachable.
 
 ## When to use
-- Persist a search's worth of papers into the KG as typed `:Paper` nodes (`scholarx_ingest_papers`).
+- Persist a search's worth of papers into the KG as typed `:Paper` nodes (`sx_ingest_papers`).
 - Build a durable, queryable research corpus for later graph/semantic queries.
 - Ensure authors/sources/categories are materialized as linked graph nodes.
 
@@ -41,7 +41,7 @@ fast client); with no engine present every ingestion path silently no-ops.
 ## Steps
 
 1. Preview the corpus first by calling `sx_search_search` with the intended `query` and `sources`. Verify the results are the papers you want persisted.
-2. Ingest by calling `scholarx_ingest_papers` with `query`, `sources`, `categories` and `max_results`. Verify the response contains an `ingested` value.
+2. Ingest by calling `sx_ingest_papers` with `query`, `sources`, `categories` and `max_results`. Verify the response contains an `ingested` value.
 3. Check the outcome by reading `ingested`. Verify it reports node and edge counts rather than `null`.
 4. Attach full text by calling `sx_storage_download` with `source` and `paper_ids` for chosen papers. Verify the status is completed, which links a `:MediaAsset` via `:hasFullText`.
 
@@ -49,14 +49,14 @@ fast client); with no engine present every ingestion path silently no-ops.
 
 | Failure | Cause | Recovery |
 |---------|-------|----------|
-| `ingested` is `null` | No medulla engine was reachable, so the tool no-opped | Restore the engine connection, then call `scholarx_ingest_papers` again with the same `query` (ids are stable, so it merges) |
+| `ingested` is `null` | No medulla engine was reachable, so the tool no-opped | Restore the engine connection, then call `sx_ingest_papers` again with the same `query` (ids are stable, so it merges) |
 | Zero papers ingested | `query` or `categories` matched nothing | Test the same `query` with `sx_search_search`, broaden it, and re-run ingest |
 | Fetch limits hit | Provider rate limits without keys | Set `NCBI_API_KEY`, `S2_API_KEY` or `OSF_TOKEN` and lower `max_results` |
 
 ## Tools
 | Tool | Purpose |
 |------|---------|
-| `scholarx_ingest_papers` | Search + push results as typed `:Paper` nodes into the KG |
+| `sx_ingest_papers` | Search + push results as typed `:Paper` nodes into the KG |
 
 Search (`sx_search_search`) and download (`sx_storage_download`) **also** ingest
 best-effort automatically — this tool is the explicit, parameterized entry point.
@@ -75,11 +75,11 @@ best-effort automatically — this tool is the explicit, parameterized entry poi
 ## Recipes
 Ingest recent multi-agent papers into the KG:
 ```
-scholarx_ingest_papers query="multi-agent systems" sources="arxiv,semantic_scholar" max_results=30
+sx_ingest_papers query="multi-agent systems" sources="arxiv,semantic_scholar" max_results=30
 ```
 Ingest a category slice for corpus building:
 ```
-scholarx_ingest_papers query="graph neural networks" categories="cs.LG" max_results=50
+sx_ingest_papers query="graph neural networks" categories="cs.LG" max_results=50
 ```
 
 ## Gotchas
@@ -101,9 +101,6 @@ never a status). Only confirmed papers may be ingested.
 | `sx_verify_citation` | Verify one citation (or bare DOI); returns the resolved paper, DOI and open-access URLs. |
 | `sx_verify_citations` | Verify up to 50 citations in one bounded call (concurrency 5). |
 | `sx_ingest_verified_citations` | Verify a citation list and ingest only the confirmed papers; `not_found` items never ingest. |
-| `scholarx_verify_citation` | Verify one citation (client operation). |
-| `scholarx_verify_citations` | Verify a citation list (client operation). |
-| `scholarx_ingest_verified_citations` | Verify + ingest confirmed papers (client operation). |
 
 - A citation with no DOI and no resolvable title refuses closed
   (`CITATION_REQUIRED`); a list over the cap refuses (`LIMIT_EXCEEDED`).

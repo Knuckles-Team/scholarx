@@ -189,5 +189,5 @@ def test_ingest_tool_reads_the_platform_goals_argument():
 
     mcp = _MCP()
     register_kg_tools(mcp)
-    signature = inspect.signature(mcp.tools["scholarx_ingest_papers"])
+    signature = inspect.signature(mcp.tools["sx_ingest_papers"])
     assert "platform_goals" in signature.parameters

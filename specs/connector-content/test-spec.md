@@ -14,6 +14,7 @@ Governing spec: [spec.md](spec.md).
 | T-008 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `biomimicry_innovation_scan` has exactly one row and the row names only tools the prompt holds. |
 | T-009 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `scion_sdk_enhancement_scan` has exactly one row and the row names only tools the prompt holds. |
 | T-010 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R011` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
+| T-011 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R012` | `tests/test_first_generation_tools_removed.py` | The served list holds no `scholarx_` tool, every research tool is served as `sx_*`, and no prompt or contract names a removed tool. |
 
 ## Negative and boundary cases
 

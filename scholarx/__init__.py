@@ -87,9 +87,7 @@ def _declare_connector():
     """Build the declared connector (SDK-owned server bootstrap)."""
     from scion_sdk.connector import Connector
 
-    from scholarx.api_client import ScholarXClient
     from scholarx.mcp_server import (
-        _get_client,
         register_discovery_tools,
         register_kg_tools,
         register_operation_tools,
@@ -100,8 +98,6 @@ def _declare_connector():
     )
 
     return Connector(
-        api=ScholarXClient,
-        get_client=_get_client,
         instructions=(
             "Universal research paper search and analysis across arXiv, PMC, "
             "bioRxiv, medRxiv, PsyArXiv, OSF, and Semantic Scholar. "

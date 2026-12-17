@@ -13,9 +13,7 @@
     "tools": [
       "sx_enabled_sources",
       "sx_search_search",
-      "scholarx_search",
-      "sx_search_recent",
-      "scholarx_get_recent_papers"
+      "sx_search_recent"
     ],
     "skills": [
       "scholarx-paper-search"

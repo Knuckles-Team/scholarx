@@ -13,7 +13,7 @@
 # namespace; only the owl:Ontology node gets the per-package IRI. Reuses the shared
 # :Person (authors), :Document (abstract/full text), :AssetOccurrence / :Blob (raw PDF)
 # classes — it never redefines them. Backs the scholarx MCP tool surface
-# (sx_search / sx_info / sx_storage / scholarx_ingest_papers).
+# (sx_search / sx_info / sx_storage / sx_ingest_papers).
 
 # --- classes (owl:Class) ---
 

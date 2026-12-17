@@ -34,7 +34,6 @@ def tools():
 def test_tools_are_registered_with_hints(tools):
     assert set(tools.tools) == {
         "sx_enabled_sources",
-        "scholarx_enabled_sources",
         "sx_download_papers",
         "sx_download_urls",
     }

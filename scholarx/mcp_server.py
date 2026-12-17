@@ -517,22 +517,13 @@ async def _sx_resolve_papers(client, paper_source, ids) -> list:
 
 
 def register_operation_tools(mcp):
-    """Register one tool per API-client operation not covered by the routed tools."""
+    """Register the direct operation tools not covered by the routed tools."""
 
     @mcp.tool(tags={"discovery"}, annotations={"readOnlyHint": True})
     async def sx_enabled_sources() -> dict:
         """List the paper sources enabled on this server (``ScholarXClient.enabled_sources``)."""
         client = _get_client()
         return {"sources": [s.value for s in client.enabled_sources]}
-
-    @mcp.tool(
-        name="scholarx_enabled_sources",
-        tags={"discovery"},
-        annotations={"readOnlyHint": True},
-    )
-    async def scholarx_enabled_sources() -> dict:
-        """List the paper sources enabled on this server (client-method name of ``sx_enabled_sources``)."""
-        return {"sources": [s.value for s in _get_client().enabled_sources]}
 
     @mcp.tool(
         tags={"storage"},
@@ -583,7 +574,7 @@ def register_kg_tools(mcp):
     """Register native knowledge-graph ingestion tools (Wire-First)."""
 
     @mcp.tool(tags={"kg"})
-    async def scholarx_ingest_papers(
+    async def sx_ingest_papers(
         query: str = Field(default="", description="Search query to fetch papers to ingest"),
         sources: str = Field(
             default="",

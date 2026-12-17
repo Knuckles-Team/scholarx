@@ -64,12 +64,6 @@ ingestion no-ops when no medulla engine is reachable.
 | `sx_storage_stored` | List locally stored papers and storage statistics. |
 | `sx_storage_status` | Status of one queued download by `job_id`. |
 | `sx_storage_queue` | Every queued background download. |
-| `scholarx_download_paper` | Download one paper object synchronously. |
-| `scholarx_download_papers` | Download paper objects in parallel with bounded concurrency. |
-| `scholarx_download_urls` | Download arXiv PDFs by id or URL with bounded concurrency. |
-| `scholarx_queue_download` | Queue a paper for background download. |
-| `scholarx_get_download_status` | Status of a queued job. |
-| `scholarx_get_queue_status` | Status of all queued downloads. |
 
 ### Key parameters
 - `source` - paper source (`arxiv`, `pmc`, ...); required with `paper_ids` for downloads.

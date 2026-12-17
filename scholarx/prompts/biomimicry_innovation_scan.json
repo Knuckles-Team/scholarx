@@ -12,8 +12,7 @@
     "kind": "business-role",
     "tools": [
       "sx_enabled_sources",
-      "sx_search_search",
-      "scholarx_search"
+      "sx_search_search"
     ],
     "skills": [
       "scholarx-paper-search"
