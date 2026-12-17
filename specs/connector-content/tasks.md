@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T009 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R009 Biomimicry analyst agent: map biology papers to platform concepts.
 - [ ] T010 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R010 Enhancement analyst agent: turn recent computer-science papers into ranked proposals.
 - [ ] T011 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R011 Every prompt states what it changes and waits for approval on each destructive tool it names.
+- [ ] T012 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R012 Every hand-written tool states its effect: read, write or destructive.

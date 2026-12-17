@@ -556,3 +556,14 @@ ROLES = (
         tasks=("download-papers", "queue-background-downloads", "review-stored-papers", "ingest-papers-to-graph"),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "paper_download": "write",
+    "scholarx_ingest_papers": "write",
+    "sx_ingest_verified_citations": "write",
+    "sx_storage_bulk_download": "write",
+    "sx_storage_download": "write",
+    "sx_storage_download_url": "write",
+}
