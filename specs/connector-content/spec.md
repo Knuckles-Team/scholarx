@@ -63,6 +63,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-007**: Librarian agent: keep a local library of papers in step with the graph. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R008`.
 - **FR-008**: Biomimicry analyst agent: map biology papers to platform concepts. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R009`.
 - **FR-009**: Enhancement analyst agent: turn recent computer-science papers into ranked proposals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R010`.
+- **FR-010**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R011`.
 
 ## Success Criteria
 
@@ -75,6 +76,7 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-007**: The prompt `scholarx-librarian` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R008`.
 - **SC-008**: The prompt `biomimicry_innovation_scan` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R009`.
 - **SC-009**: The prompt `scion_sdk_enhancement_scan` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R010`.
+- **SC-010**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R011`.
 
 ## Assumptions
 
@@ -98,3 +100,4 @@ Searched `specs/` of `scholarx` with `git grep` for the terms of this spec. No o
 | FR-007 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
 | FR-008 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 | FR-009 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+| FR-010 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R011` | plan.md Production caller chain | T-010 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |

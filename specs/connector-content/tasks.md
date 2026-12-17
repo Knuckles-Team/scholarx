@@ -16,3 +16,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T010 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R010 Enhancement analyst agent: turn recent computer-science papers into ranked proposals.
 - [ ] T011 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
 - [ ] T012 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R012 Serve one generation of the research tools, as sx_*.
+- [ ] T013 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R016 Every prompt states what it changes and waits for approval on each destructive tool it names.
+- [ ] T014 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R017 Every hand-written tool states its effect: read, write or destructive.
