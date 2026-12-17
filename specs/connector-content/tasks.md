@@ -14,3 +14,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T008 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R008 Librarian agent: keep a local library of papers in step with the graph.
 - [ ] T009 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R009 Biomimicry analyst agent: map biology papers to platform concepts.
 - [ ] T010 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R010 Enhancement analyst agent: turn recent computer-science papers into ranked proposals.
+- [ ] T011 [US1] CONN-SCHOLARX-CONNECTOR-CONTENT-R011 The connector declares what it provides to the core.
