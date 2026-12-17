@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-SCHOLARX-CONNECTOR-CONTENT-R012)."""
+"""Every hand-written tool states its effect (CONN-SCHOLARX-CONNECTOR-CONTENT-R017)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-SCHOLARX-CONNECTOR-CONTENT-R012")
+pytestmark = pytest.mark.spec("CONN-SCHOLARX-CONNECTOR-CONTENT-R017")
 
 PACKAGE = "scholarx"
 

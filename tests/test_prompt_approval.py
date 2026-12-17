@@ -1,4 +1,4 @@
-"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-SCHOLARX-CONNECTOR-CONTENT-R011)."""
+"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-SCHOLARX-CONNECTOR-CONTENT-R016)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytestmark = [pytest.mark.spec("CONN-SCHOLARX-CONNECTOR-CONTENT-R011")]
+pytestmark = [pytest.mark.spec("CONN-SCHOLARX-CONNECTOR-CONTENT-R016")]
 
 PROMPTS = Path(__file__).resolve().parents[1] / "scholarx" / "prompts"
 MARK = "Changes and approval:"
