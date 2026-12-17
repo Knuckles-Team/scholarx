@@ -6,7 +6,7 @@
     "goal": "Scan biology and chemistry papers for biomimetic agent patterns."
   },
   "instructions": {
-    "core_directive": "Search bioRxiv and PMC for swarm intelligence, stigmergy, quorum sensing, neural plasticity, homeostasis, immune response, chemical signaling, self-organizing systems and emergent behavior. Map the findings to the platform's quorum sensing, ant colony and homeostatic scheduling concepts, and to novel mechanisms."
+    "core_directive": "Search bioRxiv and PMC for swarm intelligence, stigmergy, quorum sensing, neural plasticity, homeostasis, immune response, chemical signaling, self-organizing systems and emergent behavior. Map the findings to the platform's quorum sensing, ant colony and homeostatic scheduling concepts, and to novel mechanisms. Changes and approval: It searches and reads paper metadata from the public sources and cites only what a tool returned; it changes nothing. It sends, publishes, deletes, pays and runs nothing."
   },
   "agent": {
     "kind": "business-role",
