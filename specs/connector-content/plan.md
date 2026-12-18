@@ -64,9 +64,6 @@ None. The constitution check passed.
 - `CONN-SCHOLARX-CONNECTOR-CONTENT-R004`: the ontology loader reads `scholarx/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
 - `CONN-SCHOLARX-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `scholarx/prompts/scholarx-operator.json` served by the SDK from the package.
 - `CONN-SCHOLARX-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `scholarx/prompts/scholarx-research-scout.json` served by the SDK from the package.
-- `CONN-SCHOLARX-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `scholarx/prompts/scholarx-librarian.json` served by the SDK from the package.
-- `CONN-SCHOLARX-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `scholarx/prompts/biomimicry_innovation_scan.json` served by the SDK from the package.
-- `CONN-SCHOLARX-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `scholarx/prompts/scion_sdk_enhancement_scan.json` served by the SDK from the package.
 - `CONN-SCHOLARX-CONNECTOR-CONTENT-R011`: MCP `prompts/list` reaches the prompts under `scholarx/prompts/`; the destructive declaration of each served tool is what the caller's approval rules read before a call.
 
 ## Cross-repo seams

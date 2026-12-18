@@ -60,9 +60,6 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-004**: The pack extends only the core ontology. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R004`.
 - **FR-005**: Operator agent: find, read, download and remember research papers. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R006`.
 - **FR-006**: Research scout agent: find the papers that answer a question. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R007`.
-- **FR-007**: Librarian agent: keep a local library of papers in step with the graph. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R008`.
-- **FR-008**: Biomimicry analyst agent: map biology papers to platform concepts. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R009`.
-- **FR-009**: Enhancement analyst agent: turn recent computer-science papers into ranked proposals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R010`.
 - **FR-010**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R011`.
 
 ## Success Criteria
@@ -73,9 +70,6 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-004**: The served Turtle declares none of the listed core terms. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R004`.
 - **SC-005**: The prompt `scholarx-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R006`.
 - **SC-006**: The prompt `scholarx-research-scout` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R007`.
-- **SC-007**: The prompt `scholarx-librarian` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R008`.
-- **SC-008**: The prompt `biomimicry_innovation_scan` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R009`.
-- **SC-009**: The prompt `scion_sdk_enhancement_scan` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R010`.
 - **SC-010**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-SCHOLARX-CONNECTOR-CONTENT-R011`.
 
 ## Assumptions
@@ -97,7 +91,4 @@ Searched `specs/` of `scholarx` with `git grep` for the terms of this spec. No o
 | FR-004 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R004` | plan.md Production caller chain | T-004 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
 | FR-005 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
-| FR-007 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
-| FR-008 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
-| FR-009 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
 | FR-010 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R011` | plan.md Production caller chain | T-010 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |

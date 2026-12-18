@@ -10,9 +10,6 @@ Governing spec: [spec.md](spec.md).
 | T-004 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R004` | `tests/test_ontology_extends_core.py::test_pack_declares_no_core_term` | The served Turtle declares none of the listed core terms. |
 | T-005 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `scholarx-operator` has exactly one row and the row names only tools the prompt holds. |
 | T-006 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `scholarx-research-scout` has exactly one row and the row names only tools the prompt holds. |
-| T-007 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `scholarx-librarian` has exactly one row and the row names only tools the prompt holds. |
-| T-008 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `biomimicry_innovation_scan` has exactly one row and the row names only tools the prompt holds. |
-| T-009 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `scion_sdk_enhancement_scan` has exactly one row and the row names only tools the prompt holds. |
 | T-010 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R011` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 | T-011 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R012` | `tests/test_first_generation_tools_removed.py` | The served list holds no `scholarx_` tool, every research tool is served as `sx_*`, and no prompt or contract names a removed tool. |
 | T-012 | `CONN-SCHOLARX-CONNECTOR-CONTENT-R016` | `tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names` | — builds the real server, asserts  every audited tool carries the destructive declaration, every prompt lists the destructive tools it names for approval and states what it changes, and a prompt that drops the approval is refused. |
