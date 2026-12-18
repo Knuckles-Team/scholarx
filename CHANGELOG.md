@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Breaking: 14 tools of the previous release are no longer served (the scholarx_* tools derived from the client methods are served once, as sx_*). They are listed under `[tool.pipelines] retired-tools` with their successors.
+
 ### Added
 - **Background Download Queue** — `queue_download()`, `get_download_status()`, and `get_queue_status()` methods on `ScholarXClient` for non-blocking paper downloads. New module: `queue.py`.
 - **MCP Download Management** — `download_status` and `list_downloads` MCP tools for monitoring queued background downloads.

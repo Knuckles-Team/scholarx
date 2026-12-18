@@ -68,6 +68,39 @@ dev = [
 [tool.vulture]
 ignore_names = ["request", "config"]
 
+[tool.pipelines]
+# Tool names the connector no longer serves; each points to its successor:
+#   scholarx_download_paper -> sx_storage_download
+#   scholarx_download_papers -> sx_download_papers
+#   scholarx_download_urls -> sx_download_urls
+#   scholarx_enabled_sources -> sx_enabled_sources
+#   scholarx_get_citing_papers -> sx_search_citations
+#   scholarx_get_download_status -> sx_storage_status
+#   scholarx_get_paper -> sx_search_get
+#   scholarx_get_queue_status -> sx_storage_queue
+#   scholarx_get_recent_papers -> sx_search_recent
+#   scholarx_get_source_status -> sx_info_sources
+#   scholarx_ingest_papers -> sx_ingest_papers
+#   scholarx_list_categories -> sx_info_categories
+#   scholarx_queue_download -> sx_storage_bulk_download
+#   scholarx_search -> sx_search_search
+retired-tools = [
+  "scholarx_download_paper",
+  "scholarx_download_papers",
+  "scholarx_download_urls",
+  "scholarx_enabled_sources",
+  "scholarx_get_citing_papers",
+  "scholarx_get_download_status",
+  "scholarx_get_paper",
+  "scholarx_get_queue_status",
+  "scholarx_get_recent_papers",
+  "scholarx_get_source_status",
+  "scholarx_ingest_papers",
+  "scholarx_list_categories",
+  "scholarx_queue_download",
+  "scholarx_search",
+]
+
 [tool.pipelines_hooks.ste]
 exempt = ["specs/*", "specs/**/*"]
 
