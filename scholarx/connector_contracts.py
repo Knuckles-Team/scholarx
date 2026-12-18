@@ -560,6 +560,7 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "scholarx_queue_download": "write",
     "paper_download": "write",
     "scholarx_ingest_papers": "write",
     "sx_ingest_verified_citations": "write",
