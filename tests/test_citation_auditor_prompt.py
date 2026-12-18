@@ -49,8 +49,9 @@ def test_every_tool_the_auditor_names_is_served_and_used_by_a_contract() -> None
 def test_storing_waits_for_approval_and_never_takes_an_unconfirmed_line() -> None:
     agent = _document()["agent"]
     approval = " ".join(agent["guardrails"]["approval_required"])
-    assert "sx_ingest_verified_citations" in approval and "explicit yes" in approval
+    assert "sx_ingest_verified_citations" in approval
     never = " ".join(agent["guardrails"]["never"]).lower()
+    assert "explicit yes" in never
     assert "not_found" in never and "ingest" in never
     assert agent["data"]["writes"] == []
 

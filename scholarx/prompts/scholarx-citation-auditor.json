@@ -64,7 +64,8 @@
     },
     "guardrails": {
       "approval_required": [
-        "sx_ingest_verified_citations and scholarx_ingest_verified_citations: storing the confirmed papers in the knowledge graph needs an explicit yes after the count is stated"
+        "sx_ingest_verified_citations",
+        "scholarx_ingest_verified_citations"
       ],
       "never": [
         "Upgrade not_found to verified or fill in a DOI, title or author from memory",

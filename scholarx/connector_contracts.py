@@ -563,7 +563,7 @@ EFFECTS = {
     "scholarx_queue_download": "write",
     "paper_download": "write",
     "scholarx_ingest_papers": "write",
-    "sx_ingest_verified_citations": "write",
+    "sx_ingest_verified_citations": "destructive",
     "sx_storage_bulk_download": "write",
     "sx_storage_download": "write",
     "sx_storage_download_url": "write",
